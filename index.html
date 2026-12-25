@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>my desk drawer!!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- oepn only one drawer at a time -->
+    <input type="radio" name="drawer" id="drawer-none" class="state" checked>
+    <input type="radio" name="drawer" id="drawer-1" class="state">
+    <input type="radio" name="drawer" id="drawer-2" class="state">
+    <input type="radio" name="drawer" id="drawer-3" class="state">
+
+    <!-- zoom to see its caption -->
+    <input type="radio" name="view" id="view-none" class="state" checked>
+    <input type="radio" name="view" id="view-photo" class="state">
+    <input type="radio" name="view" id="view-calc" class="state">
+    <input type="radio" name="view" id="view-cd" class="state">
+    <input type="radio" name="view" id="view-pencil" class="state">
+    <input type="radio" name="view" id="view-note" class="state">
+    <input type="radio" name="view" id="view-envelope" class="state">
+    <input type="radio" name="view" id="view-seal" class="state">
+    <input type="radio" name="view" id="view-tag" class="state">
+    <input type="radio" name="view" id="view-stamp" class="state">
+    <input type="radio" name="view" id="view-vase" class="state">
+    <input type="radio" name="view" id="view-frame" class="state">
+
+    <div class="scene">
+        <h1 class="desk-title">my desk drawer!!</h1>
+
+        <main class="desk">
+            <!-- things sitting on top of the desk -->
+            <div class="desk-surface-items">
+                <label for="view-vase" class="desk-item desk-vase-group" aria-label="Dried flowers in vase">
+                    <img src="flowers.png" alt="dried flowers" class="top-flowers">
+                    <img src="vase.png" alt="vase" class="top-vase">
+                </label>
+
+                <label for="view-frame" class="desk-item desk-frame" aria-label="Wooden picture frame">
+                    <img src="frame.png" alt="picture frame">
+                </label>
+            </div>
+
+            <!-- flat solid wooden tabletop -->
+            <div class="desk-top"></div>
+
+            <!-- under desk body -->
+            <div class="desk-body">
+                <!-- wide bay main center part -->
+                <div class="desk-main">
+                    <div class="drawer-unit drawer-unit-1">
+                        <div class="drawer-clip">
+                            <div class="drawer-inside inside-main">
+                                <label for="view-calc" class="item item-calc">
+                                    <img src="calculator.png" alt="calculator">
+                                </label>
+                                <label for="view-cd" class="item item-cd">
+                                    <img src="cd.png" alt="cd">
+                                </label>
+                                <label for="view-pencil" class="item item-pencil">
+                                    <img src="pencil.png" alt="pencil">
+                                </label>
+                            </div>
+                        </div>
+                        <div class="drawer-front front-main">
+                            <label for="drawer-1" class="front-hit front-open" aria-label="Open main drawer"></label>
+                            <label for="drawer-none" class="front-hit front-close" aria-label="Close main drawer"></label>
+                            <span class="knob"></span>
+                        </div>
+                    </div>
+
+                    <div class="kneehole">
+                        <div class="desk-leg"></div>
+                        <div class="desk-under-space"></div>
+                    </div>
+                </div>
+
+                <!-- right narrow side pedestal with two smaller drawers -->
+                <div class="desk-side">
+                    <!-- photo only drawer-->
+                    <div class="drawer-unit drawer-unit-2">
+                        <div class="drawer-clip">
+                            <div class="drawer-inside inside-small">
+                                <label for="view-photo" class="item item-photo">
+                                    <img src="minion.png" alt="photo">
+                                </label>
+                            </div>
+                        </div>
+                        <div class="drawer-front front-side">
+                            <label for="drawer-2" class="front-hit front-open" aria-label="Open top side drawer"></label>
+                            <label for="drawer-none" class="front-hit front-close" aria-label="Close top side drawer"></label>
+                            <span class="knob knob-sm"></span>
+                        </div>
+                    </div>
+
+                    <!-- Bottom small side drawer: old note, envelope, seal, tag -->
+                    <div class="drawer-unit drawer-unit-3">
+                        <div class="drawer-clip">
+                            <div class="drawer-inside inside-side-lg">
+                                <label for="view-note" class="item item-note">
+                                    <span class="letter-mini">
+                                        <img src="note.png" alt="love letter">
+                                        <span class="letter-mini-text">
+                                            I can listen no longer in silence. You pierce my soul. I am half agony, half hope. I have loved none but you.
+                                            <span class="letter-mini-sig">— F. W.</span>
+                                        </span>
+                                        <img src="heart-stamp.png" alt="" class="letter-mini-heart" aria-hidden="true">
+                                    </span>
+                                </label>
+                                <label for="view-envelope" class="item item-envelope">
+                                    <img src="envelope.png" alt="envelope">
+                                </label>
+                                <label for="view-seal" class="item item-seal">
+                                    <img src="wax-seal.png" alt="wax seal">
+                                </label>
+                                <label for="view-stamp" class="item item-stamp">
+                                    <img src="stamp.png" alt="heart postage stamp">
+                                </label>
+                                <label for="view-tag" class="item item-tag">
+                                    <img src="tag.png" alt="paper tag">
+                                </label>
+                            </div>
+                        </div>
+                        <div class="drawer-front front-side">
+                            <label for="drawer-3" class="front-hit front-open" aria-label="Open bottom side drawer"></label>
+                            <label for="drawer-none" class="front-hit front-close" aria-label="Close bottom side drawer"></label>
+                            <span class="knob knob-sm"></span>
+                        </div>
+                    </div>
+
+                    <div class="pedestal-base"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- click zoom overlay with the captions -->
+    <div class="zoom">
+        <label for="view-none" class="zoom-bg" aria-label="Close"></label>
+        <div class="zoom-box">
+            <figure class="z-item z-photo">
+                <img src="minion.png" alt="photo">
+                <figcaption>who is this...</figcaption>
+            </figure>
+            <figure class="z-item z-calc">
+                <img src="calculator.png" alt="calculator">
+                <figcaption>a calculator? wonder what this does....</figcaption>
+            </figure>
+            <figure class="z-item z-cd">
+                <img src="cd.png" alt="cd">
+                <figcaption>cd?? if only there was a cd player here...</figcaption>
+            </figure>
+            <figure class="z-item z-pencil">
+                <img src="pencil.png" alt="pencil">
+                <figcaption>pencil...for writing</figcaption>
+            </figure>
+            <figure class="z-item z-note">
+                <div class="letter-zoom">
+                    <img src="note.png" alt="love letter" class="letter-bg">
+                    <div class="letter-body">
+                        <p>I can listen no longer in silence. You pierce my soul. I am half agony, half hope.</p>
+                        <p>Tell me not that I am too late, that such precious feelings are gone for ever. I have loved none but you.</p>
+                        <p class="letter-sig">— F. W.</p>
+                    </div>
+                    <img src="heart-stamp.png" alt="" class="letter-heart" aria-hidden="true">
+                </div>
+                <figcaption>a love letter?</figcaption>
+            </figure>
+            <figure class="z-item z-envelope">
+                <img src="envelope.png" alt="envelope">
+                <figcaption>old envelope! too bad its sealed..</figcaption>
+            </figure>
+            <figure class="z-item z-seal">
+                <img src="wax-seal.png" alt="wax seal">
+                <figcaption>lil wax seal</figcaption>
+            </figure>
+            <figure class="z-item z-tag">
+                <img src="tag.png" alt="paper tag">
+                <figcaption>a tag...with nothing on it</figcaption>
+            </figure>
+            <figure class="z-item z-stamp">
+                <img src="stamp.png" alt="heart postage stamp">
+                <figcaption>a pink heart stamp?? cuteee</figcaption>
+            </figure>
+            <figure class="z-item z-vase">
+                <span class="z-vase-combo">
+                    <img src="flowers.png" alt="dried flowers" class="z-flowers-top">
+                    <img src="vase.png" alt="vase" class="z-vase-bot">
+                </span>
+                <figcaption>dried flowers in a vase! mmm smells so good</figcaption>
+            </figure>
+            <figure class="z-item z-frame">
+                <img src="frame.png" alt="picture frame">
+                <figcaption>empty frame... what should go here?</figcaption>
+            </figure>
+        </div>
+    </div>
+</body>
+</html>

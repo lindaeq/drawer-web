@@ -1,0 +1,703 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: #f5efe6;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #4a3322;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 36px 18px 56px;
+}
+
+.state {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.scene {
+    width: 100%;
+    max-width: 780px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.desk-title {
+    font-size: 1.45rem;
+    font-weight: normal;
+    font-style: italic;
+    color: #4a3322;
+    margin-bottom: 10px;
+    letter-spacing: 0.02em;
+}
+
+/* desk structure */
+.desk {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+/* things on desk */
+.desk-surface-items {
+    position: relative;
+    height: 174px;
+    width: 100%;
+    padding: 0 38px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+.desk-item {
+    position: relative;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    transform-origin: bottom center;
+}
+
+.desk-item:hover {
+    transform: translateY(-4px) scale(1.03);
+}
+
+/* vase with dried flowers sticking out */
+.desk-vase-group {
+    width: 82px;
+    height: 162px;
+    display: block;
+    margin-bottom: -2px;
+}
+
+.top-flowers {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%) rotate(-4deg);
+    width: 68px;
+    z-index: 1;
+}
+
+.top-vase {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 66px;
+    z-index: 2;
+}
+
+/* wooden standing frame on top of the desk */
+.desk-frame {
+    width: 96px;
+    margin-bottom: -2px;
+}
+
+.desk-frame img {
+    width: 100%;
+    display: block;
+}
+
+/* flat wooden desktop plank */
+.desk-top {
+    height: 28px;
+    background: #c48f60;
+    border: 4px solid #4a3322;
+    border-radius: 6px;
+    position: relative;
+    z-index: 5;
+}
+
+/* under the desk */
+.desk-body {
+    display: flex;
+    align-items: stretch;
+    padding: 0 18px;
+}
+
+/* left wide section */
+.desk-main {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.kneehole {
+    flex: 1 1 auto;
+    display: flex;
+    min-height: 176px;
+}
+
+.desk-leg {
+    width: 34px;
+    background: #9f6d45;
+    border: 4px solid #4a3322;
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+}
+
+.desk-under-space {
+    flex: 1;
+}
+
+/* right narrow side pedestal */
+.desk-side {
+    flex: 0 0 236px;
+    display: flex;
+    flex-direction: column;
+    background: #9f6d45;
+    border: 4px solid #4a3322;
+    border-top: none;
+    border-radius: 0 0 6px 6px;
+    padding: 0 8px 0;
+    gap: 8px;
+}
+
+.pedestal-base {
+    height: 14px;
+}
+
+/* physical drawers slide out*/
+.drawer-unit {
+    background: #6b4628;
+    border: 4px solid #4a3322;
+    border-top: none;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.desk-side .drawer-unit {
+    border: 3px solid #4a3322;
+}
+
+.drawer-unit-2 {
+    margin-top: 8px;
+}
+
+.drawer-clip {
+    height: 0px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background: #8f603a;
+    transition: height 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.drawer-inside {
+    width: 100%;
+    position: relative;
+    background: #f7f0e2;
+    border-left: 8px solid #8f603a;
+    border-right: 8px solid #8f603a;
+    border-top: 6px solid #6b4628;
+    border-bottom: 3px solid #4a3322;
+}
+
+.inside-main {
+    flex: 0 0 250px;
+    height: 250px;
+}
+
+.inside-small {
+    flex: 0 0 184px;
+    height: 184px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.inside-side-lg {
+    flex: 0 0 258px;
+    height: 258px;
+}
+
+/* drawer fronts & knobs */
+.drawer-front {
+    position: relative;
+    background: #cf996b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease;
+    z-index: 3;
+}
+
+.front-main {
+    height: 92px;
+}
+
+.front-side {
+    height: 100px;
+}
+
+.drawer-front:hover {
+    background: #d8a57a;
+}
+
+.front-hit {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.front-close {
+    display: none;
+}
+
+.knob {
+    position: relative;
+    z-index: 1;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #5a3a22;
+    border: 3px solid #3c2616;
+    transition: transform 0.25s ease;
+    pointer-events: none;
+}
+
+.knob-sm {
+    width: 24px;
+    height: 24px;
+}
+
+.drawer-front:hover .knob {
+    transform: scale(1.1);
+}
+
+/* states for drawers */
+#drawer-1:checked ~ .scene .drawer-unit-1 .drawer-clip {
+    height: 250px;
+}
+
+#drawer-2:checked ~ .scene .drawer-unit-2 .drawer-clip {
+    height: 184px;
+}
+
+#drawer-3:checked ~ .scene .drawer-unit-3 .drawer-clip {
+    height: 258px;
+}
+
+#drawer-1:checked ~ .scene .drawer-unit-1 .front-open,
+#drawer-2:checked ~ .scene .drawer-unit-2 .front-open,
+#drawer-3:checked ~ .scene .drawer-unit-3 .front-open {
+    display: none;
+}
+
+#drawer-1:checked ~ .scene .drawer-unit-1 .front-close,
+#drawer-2:checked ~ .scene .drawer-unit-2 .front-close,
+#drawer-3:checked ~ .scene .drawer-unit-3 .front-close {
+    display: block;
+}
+
+#drawer-1:checked ~ .scene .drawer-unit-1 .knob,
+#drawer-2:checked ~ .scene .drawer-unit-2 .knob,
+#drawer-3:checked ~ .scene .drawer-unit-3 .knob {
+    transform: translateY(3px) scale(0.94);
+}
+
+/* items inside the drawers */
+.item {
+    position: absolute;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.item img {
+    width: 100%;
+    display: block;
+}
+
+.item:hover {
+    z-index: 10;
+    transform: scale(1.06);
+}
+
+/* Main wide drawer: calculator, cd, pencil */
+.item-calc {
+    top: 22px;
+    left: 42px;
+    width: 112px;
+    transform: rotate(-5deg);
+}
+
+.item-calc:hover {
+    transform: rotate(-2deg) scale(1.06);
+}
+
+.item-cd {
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-42%) rotate(6deg);
+    width: 132px;
+}
+
+.item-cd:hover {
+    transform: translateX(-42%) rotate(1deg) scale(1.06);
+}
+
+.item-pencil {
+    top: 30px;
+    right: 48px;
+    width: 82px;
+    transform: rotate(12deg);
+}
+
+.item-pencil:hover {
+    transform: rotate(4deg) scale(1.06);
+}
+
+/* photo only part */
+.item-photo {
+    position: relative;
+    width: 114px;
+    background: #ffffff;
+    border: 2px solid #4a3322;
+    padding: 5px;
+    transform: rotate(-4deg);
+}
+
+.item-photo:hover {
+    transform: rotate(-1deg) scale(1.07);
+}
+
+/* bottom side with clutter drawer */
+.item-note {
+    top: 16px;
+    left: 10px;
+    width: 128px;
+    transform: rotate(-4deg);
+    z-index: 2;
+}
+
+.item-note:hover {
+    transform: rotate(-1deg) scale(1.06);
+}
+
+.letter-mini {
+    position: relative;
+    display: block;
+    width: 100%;
+}
+
+.letter-mini > img {
+    width: 100%;
+    display: block;
+}
+
+.letter-mini-text {
+    position: absolute;
+    inset: 16% 12% 18% 12%;
+    font-size: 0.34rem;
+    line-height: 1.25;
+    font-style: italic;
+    color: rgba(74, 51, 34, 0.85);
+    text-align: left;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.letter-mini-sig {
+    display: block;
+    text-align: right;
+    margin-top: 2px;
+}
+
+.letter-mini-heart {
+    position: absolute;
+    width: 24px !important;
+    right: 12%;
+    bottom: 14%;
+    opacity: 0.72;
+    transform: rotate(-12deg);
+    pointer-events: none;
+}
+
+.item-envelope {
+    top: 86px;
+    right: 10px;
+    width: 120px;
+    transform: rotate(5deg);
+    z-index: 1;
+}
+
+.item-envelope:hover {
+    transform: rotate(1deg) scale(1.06);
+}
+
+.item-seal {
+    bottom: 18px;
+    left: 12px;
+    width: 54px;
+    transform: rotate(-10deg);
+    z-index: 4;
+}
+
+.item-seal:hover {
+    transform: rotate(0deg) scale(1.08);
+}
+
+.item-stamp {
+    bottom: 20px;
+    left: 72px;
+    width: 54px;
+    transform: rotate(8deg);
+    z-index: 4;
+}
+
+.item-stamp:hover {
+    transform: rotate(2deg) scale(1.09);
+}
+
+.item-tag {
+    bottom: 14px;
+    right: 16px;
+    width: 48px;
+    transform: rotate(-12deg);
+    z-index: 3;
+}
+
+.item-tag:hover {
+    transform: rotate(-4deg) scale(1.08);
+}
+
+/* click zoom overlay part */
+.zoom {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 50;
+}
+
+.zoom-bg {
+    position: absolute;
+    inset: 0;
+    background: rgba(52, 36, 24, 0.56);
+    cursor: pointer;
+}
+
+.zoom-box {
+    position: relative;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.zoom-box .z-item {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+}
+
+.zoom-box img {
+    display: block;
+    max-width: min(82vw, 380px);
+    max-height: 66vh;
+    object-fit: contain;
+}
+
+.z-vase-combo {
+    position: relative;
+    width: 170px;
+    height: 310px;
+    display: block;
+}
+
+.z-flowers-top {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%) rotate(-3deg);
+    width: 132px;
+    z-index: 1;
+}
+
+.z-vase-bot {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 132px;
+    z-index: 2;
+}
+
+/* zoomed love letter */
+.letter-zoom {
+    position: relative;
+    width: min(88vw, 440px);
+    display: inline-block;
+}
+
+.letter-zoom .letter-bg {
+    width: 100%;
+    max-width: 100%;
+    max-height: none;
+    display: block;
+}
+
+.letter-body {
+    position: absolute;
+    inset: 14% 11% 16% 11%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    font-size: clamp(0.86rem, 2.3vw, 1.02rem);
+    line-height: 1.48;
+    font-style: italic;
+    color: #462f1f;
+    text-align: left;
+}
+
+.letter-sig {
+    text-align: right;
+    margin-top: 2px;
+    padding-right: 68px;
+}
+
+.letter-heart {
+    position: absolute;
+    width: 72px;
+    max-width: 72px;
+    right: 10%;
+    bottom: 13%;
+    opacity: 0.72;
+    transform: rotate(-12deg);
+    pointer-events: none;
+}
+
+.zoom-box figcaption {
+    font-size: 0.98rem;
+    font-style: italic;
+    color: #f7f0e2;
+    background: #4a3322;
+    padding: 6px 14px;
+    border-radius: 4px;
+}
+
+#view-photo:checked ~ .zoom,
+#view-calc:checked ~ .zoom,
+#view-cd:checked ~ .zoom,
+#view-pencil:checked ~ .zoom,
+#view-note:checked ~ .zoom,
+#view-envelope:checked ~ .zoom,
+#view-seal:checked ~ .zoom,
+#view-tag:checked ~ .zoom,
+#view-stamp:checked ~ .zoom,
+#view-vase:checked ~ .zoom,
+#view-frame:checked ~ .zoom {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#view-photo:checked ~ .zoom .z-photo,
+#view-calc:checked ~ .zoom .z-calc,
+#view-cd:checked ~ .zoom .z-cd,
+#view-pencil:checked ~ .zoom .z-pencil,
+#view-note:checked ~ .zoom .z-note,
+#view-envelope:checked ~ .zoom .z-envelope,
+#view-seal:checked ~ .zoom .z-seal,
+#view-tag:checked ~ .zoom .z-tag,
+#view-stamp:checked ~ .zoom .z-stamp,
+#view-vase:checked ~ .zoom .z-vase,
+#view-frame:checked ~ .zoom .z-frame {
+    display: flex;
+}
+
+
+@media (max-width: 680px) {
+    .desk-surface-items {
+        height: 140px;
+        padding: 0 20px;
+    }
+
+    .desk-vase-group {
+        width: 68px;
+        height: 134px;
+    }
+
+    .top-flowers,
+    .top-vase {
+        width: 56px;
+    }
+
+    .desk-frame {
+        width: 78px;
+    }
+
+    .desk-body {
+        flex-direction: column;
+        padding: 0 12px;
+    }
+
+    .kneehole {
+        display: none;
+    }
+
+    .desk-side {
+        flex: none;
+        width: 100%;
+    }
+
+    .item-calc {
+        left: 20px;
+        width: 96px;
+    }
+
+    .item-cd {
+        width: 112px;
+    }
+
+    .item-pencil {
+        right: 22px;
+        width: 72px;
+    }
+
+    .item-note {
+        width: 140px;
+        left: 20px;
+    }
+
+    .item-envelope {
+        width: 138px;
+        right: 20px;
+        top: 32px;
+    }
+
+    .item-seal {
+        left: 28px;
+        bottom: 24px;
+    }
+
+    .item-stamp {
+        left: 50%;
+        transform: translateX(-50%) rotate(6deg);
+        bottom: 24px;
+    }
+
+    .item-tag {
+        right: 36px;
+        bottom: 18px;
+    }
+}
+
